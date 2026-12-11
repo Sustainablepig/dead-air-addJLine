@@ -4,7 +4,8 @@
             [adventure.save :as save]
             [adventure.parse :as parse]
             [adventure.dispatch :as dispatch]
-            [adventure.actions :as actions]))
+            [adventure.actions :as actions]
+            [adventure.input :as input]))
 
 ;; # Dead Air: the start screen and the main REPL.
 ;;
@@ -32,9 +33,8 @@ For example: look; n; take antenna-feed; use rf-filter")
 (defn pause
   "Wait for Enter, so the player reads one page at a time."
   []
-  (print "\n(press Enter)")
-  (flush)
-  (read-line)
+  (println)
+  (input/read-line "(press Enter)")
   (println))
 
 (defn choose-mode
@@ -45,9 +45,7 @@ For example: look; n; take antenna-feed; use rf-filter")
   (println "  medium  todo works: it says what to do next")
   (println "  hard    no help but the handbook")
   (println "Type easy, medium or hard (Enter for medium).")
-  (print "> ")
-  (flush)
-  (let [line (str/trim (str/lower-case (or (read-line) "")))
+  (let [line (str/trim (str/lower-case (or (input/read-line "> ") "")))
         mode (if (str/blank? line) :medium (keyword line))]
     (if (contains? actions/modes mode)
       (do (println (actions/modes mode))
@@ -72,9 +70,7 @@ For example: look; n; take antenna-feed; use rf-filter")
   a bad code asks again."
   []
   (println "Press Enter for a new game, or paste a save code.")
-  (print "> ")
-  (flush)
-  (let [line (read-line)]
+  (let [line (input/read-line "> ")]
     (if (or (nil? line) (str/blank? line))
       (new-game)
       (if-let [state (save/decode line)]
@@ -98,9 +94,8 @@ For example: look; n; take antenna-feed; use rf-filter")
   "Start the game.  Run with `clojure -M:run`."
   [& args]
   (loop [state (actions/status (actions/start-clock (intro)))]
-    (print "\n> ")
-    (flush)
-    (let [line (read-line)]
+    (println)
+    (let [line (input/read-line "> ")]
       (if (nil? line)
         (save/quit state)
         (let [new-state (dispatch/respond state (parse/canonicalize line))]
@@ -108,6 +103,5 @@ For example: look; n; take antenna-feed; use rf-filter")
             (recur (update-in new-state [:adventurer :tick] inc)))))))
   ;; In the browser the page closes as soon as the game ends:
   ;; wait, so the last lines (save code, escape message) stay readable.
-  (print "\nPress Enter to close.")
-  (flush)
-  (read-line))
+  (println)
+  (input/read-line "Press Enter to close."))
