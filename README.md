@@ -9,7 +9,7 @@ Final project for CS 225 honors (Fall 2026).
 
 ## Run
 
-You need Java and the [Clojure CLI](https://clojure.org/guides/install_clojure).
+You need Java 17 or newer and the [Clojure CLI](https://clojure.org/guides/install_clojure).
 
 ```
 clojure -M:run
@@ -28,6 +28,7 @@ To make it easier for sharing and getting feedback, I also host the game
 ```
 src/adventure/
   core.clj       start screen and the main loop: read, parse, respond
+  input.clj      typed input: line editing and history (JLine)
   parse.clj      typed line -> command vector
   dispatch.clj   command -> action or tool
   actions.clj    walking around: look, take, go, hint, todo, mode, time ...
