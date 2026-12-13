@@ -34,7 +34,7 @@ For example: look; n; take antenna-feed; use rf-filter")
   "Wait for Enter, so the player reads one page at a time."
   []
   (println)
-  (input/read-line "(press Enter)")
+  (input/ask "(press Enter)")
   (println))
 
 (defn choose-mode
@@ -45,7 +45,7 @@ For example: look; n; take antenna-feed; use rf-filter")
   (println "  medium  todo works: it says what to do next")
   (println "  hard    no help but the handbook")
   (println "Type easy, medium or hard (Enter for medium).")
-  (let [line (str/trim (str/lower-case (or (input/read-line "> ") "")))
+  (let [line (str/trim (str/lower-case (or (input/ask "> ") "")))
         mode (if (str/blank? line) :medium (keyword line))]
     (if (contains? actions/modes mode)
       (do (println (actions/modes mode))
@@ -70,7 +70,7 @@ For example: look; n; take antenna-feed; use rf-filter")
   a bad code asks again."
   []
   (println "Press Enter for a new game, or paste a save code.")
-  (let [line (input/read-line "> ")]
+  (let [line (input/ask "> ")]
     (if (or (nil? line) (str/blank? line))
       (new-game)
       (if-let [state (save/decode line)]
@@ -95,7 +95,7 @@ For example: look; n; take antenna-feed; use rf-filter")
   [& args]
   (loop [state (actions/status (actions/start-clock (intro)))]
     (println)
-    (let [line (input/read-line "> ")]
+    (let [line (input/ask "> ")]
       (if (nil? line)
         (save/quit state)
         (let [new-state (dispatch/respond state (parse/canonicalize line))]
@@ -104,4 +104,4 @@ For example: look; n; take antenna-feed; use rf-filter")
   ;; In the browser the page closes as soon as the game ends:
   ;; wait, so the last lines (save code, escape message) stay readable.
   (println)
-  (input/read-line "Press Enter to close."))
+  (input/ask "Press Enter to close."))
