@@ -491,7 +491,7 @@
   input, then returns the state to whoever called it."
   [state tool]
   (loop [state state]
-    (let [line (input/read-line (str (name tool) "> "))]
+    (let [line (input/ask (str (name tool) "> "))]
       (if (nil? line)
         (save/quit state)
         (let [command (parse/canonicalize line)]

@@ -9,7 +9,7 @@ Final project for CS 225 honors (Fall 2026).
 
 ## Run
 
-You need Java 17 or newer and the [Clojure CLI](https://clojure.org/guides/install_clojure).
+You need Java and the [Clojure CLI](https://clojure.org/guides/install_clojure).
 
 ```
 clojure -M:run

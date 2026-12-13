@@ -7,6 +7,4 @@
  :aliases
  {;; clojure -M:run    -- start the interactive REPL (calls adventure.core/-main)
   :run
-  {;; JLine loads native code; without this, JDK 22+ prints warnings (needs JDK 17+)
-   :jvm-opts ["--enable-native-access=ALL-UNNAMED"]
-   :main-opts ["-m" "adventure.core"]}}}
+  {:main-opts ["-m" "adventure.core"]}}}
